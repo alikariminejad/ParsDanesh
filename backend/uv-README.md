@@ -85,7 +85,7 @@ Need to run your full app?
 uv venv exec python src/main.py
 ```
 
-This ens[ures you]()r script runs in the right environment, every time.
+This ensure script runs in the right environment, every time.
 
 ### Python Version Management with UV
 

@@ -1,5 +1,4 @@
 from rest_framework import serializers
-from .managers import UserManager
 from .models import User
 from django.contrib.auth.password_validation import validate_password
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
@@ -40,4 +39,12 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
         data = super().validate(attrs)
         data['user'] = UserSerializer(self.user).data
         return data
-        
+
+class UserProfileSerializer(UserSerializer):
+    class Meta:
+        model = User
+        extra_kwargs = {  "role": {"read_only": True, },
+                          "clearance_level": {"read_only": True,},
+                          "email": {"read_only": True,},
+                          "department": {"read_only": True,},
+                        }
