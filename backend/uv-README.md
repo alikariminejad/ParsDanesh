@@ -97,6 +97,11 @@ List Installed Versions:
 uv python list --only-installed
 ```
 
+### Update requirements.txt
+```shell
+uv export --format requirements-txt --output-file requirements.txt
+```
+
 ### Switch Versions:
 
 1. Edit .python-version to e.g. 3.11.7
