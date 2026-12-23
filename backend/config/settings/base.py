@@ -48,7 +48,7 @@ INSTALLED_APPS = [
     "drf_spectacular",
     
     "core",
-    "documents",
+    "apps.documents",
     
     "apps.accounts",
     "django.contrib.postgres",
@@ -160,3 +160,15 @@ CACHES = {
 CACHE_TTL = 1000000
 
 AUTH_USER_MODEL = "accounts.User"
+
+CELERY_BROKER_URL = env('REDIS_URL')
+
+CELERY_RESULT_BACKEND = env('REDIS_URL')
+
+CELERY_ACCEPT_CONTENT = ['json']
+
+CELERY_TASK_SERIALIZER = 'json'
+
+CELERY_RESULT_SERIALIZER = 'json'
+
+CELERY_TIMEZONE = TIME_ZONE
